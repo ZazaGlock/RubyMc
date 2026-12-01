@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RubyMc · Staff Team</title>
+<meta name="description" content="Panel del Staff Team de RubyMc: sanciones, normas, mods ilegales y jerarquía.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0608; --side:#110a0d; --card:#170d11; --card-hi:#1f1117; --card2:#2a1219;
+  --line:rgba(255,255,255,.07); --line-ruby:rgba(224,49,75,.35); --line3:#6b2a3a;
+  --text:#f6eff0; --muted:#b9a8ac; --soft:#d3c3c7;
+  --ruby:#e0314b; --ruby-hi:#ff4d6a; --pink:#ff8fa3; --pink-soft:#ffd0d8;
+  --grad:linear-gradient(135deg,#e0314b,#ff6b81);
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.5;
+  background:
+    radial-gradient(900px 500px at 85% -5%, rgba(224,49,75,.14), transparent 65%),
+    radial-gradient(700px 500px at 10% 105%, rgba(224,49,75,.08), transparent 65%),
+    var(--bg);
+  background-attachment:fixed}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0}
+p{margin:0}
+button{font-family:inherit;color:inherit}
+a{color:var(--pink);text-decoration:none}
+:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+
+.app{display:flex;flex-wrap:wrap;min-height:100vh}
+
+/* SIDEBAR */
+.side{flex:0 0 280px;background:linear-gradient(180deg,#140b0f,#0e0709);border-right:1px solid var(--line);padding:28px 18px;display:flex;flex-direction:column;gap:28px;position:sticky;top:0;align-self:flex-start;height:100vh}
+.brand{display:flex;align-items:center;gap:14px;padding:0 8px}
+.brand img{width:58px;height:58px;object-fit:contain;flex:none;filter:drop-shadow(0 6px 14px rgba(224,49,75,.45))}
+.brand b{display:block;font-family:'Space Grotesk',sans-serif;font-size:22px;letter-spacing:.02em}
+.pill{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#ffb3c0;background:rgba(224,49,75,.12);border:1px solid rgba(224,49,75,.3);padding:3px 10px;border-radius:999px;margin-top:4px}
+.navlabel{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:0 10px 10px}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav button{position:relative;display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:transparent;color:var(--soft);cursor:pointer;border-radius:12px;padding:11px 12px;min-height:46px;font-size:15px;font-weight:500;transition:background .18s,color .18s}
+.nav button .ic{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.04);color:var(--muted);flex:none;transition:all .18s}
+.nav button:hover{background:rgba(255,255,255,.04);color:var(--text)}
+.nav button:hover .ic{color:var(--pink)}
+.nav button[aria-current="page"]{background:linear-gradient(90deg,rgba(224,49,75,.22),rgba(224,49,75,.04));color:#fff}
+.nav button[aria-current="page"] .ic{background:var(--grad);color:#fff;box-shadow:0 4px 14px rgba(224,49,75,.45)}
+.nav button[aria-current="page"]::before{content:"";position:absolute;left:-18px;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--ruby-hi)}
+.creator{margin-top:auto;padding:16px;background:linear-gradient(145deg,rgba(224,49,75,.14),rgba(255,255,255,.02));border:1px solid var(--line-ruby);border-radius:14px}
+.creator small{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
+.creator b{font-family:'Space Grotesk',sans-serif;font-size:19px;color:var(--pink)}
+
+/* MAIN */
+.main{flex:999 1 560px;min-width:0;padding:52px 48px 64px;display:flex;flex-direction:column;gap:40px}
+.sec{display:none;flex-direction:column;gap:32px;max-width:1000px;animation:in .3s ease}
+.sec.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--pink)}
+.eyebrow::before{content:"";width:28px;height:2px;border-radius:2px;background:var(--grad)}
+.sec>header{display:flex;flex-direction:column;gap:12px}
+.sec h2{font-size:44px;font-weight:700;letter-spacing:-.015em}
+.lead{font-size:16px;color:var(--soft);line-height:1.7;max-width:660px}
+
+/* SURFACES */
+.surface{position:relative;background:linear-gradient(150deg,var(--card-hi),var(--card));border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.04)}
+.surface::before{content:"";position:absolute;left:24px;right:24px;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,143,163,.55),transparent)}
+
+/* HERO */
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:32px 48px;padding:48px;overflow:hidden;background:
+  radial-gradient(520px 340px at 88% 45%, rgba(224,49,75,.32), transparent 70%),
+  linear-gradient(150deg,var(--card-hi),var(--card))}
+.hero .txt{flex:1 1 360px;display:flex;flex-direction:column;gap:22px;min-width:0}
+.hero h1{font-size:54px;line-height:1.04;letter-spacing:-.02em;font-weight:700}
+.hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:17px;line-height:1.75;color:var(--soft);max-width:520px}
+.hero .logo{flex:0 1 300px;display:flex;justify-content:center}
+.hero .logo img{width:100%;max-width:300px;height:auto;filter:drop-shadow(0 20px 44px rgba(224,49,75,.5));animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-9px)}}
+.by{display:inline-flex;align-items:center;gap:12px;background:rgba(0,0,0,.35);border:1px solid var(--line-ruby);border-radius:14px;padding:10px 18px;align-self:flex-start}
+.by small{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.by b{font-family:'Space Grotesk',sans-serif;font-size:17px;color:var(--pink)}
+
+.blocktitle{display:flex;flex-direction:column;gap:4px;margin-bottom:18px}
+.blocktitle h3{font-size:26px}
+.blocktitle p{font-size:14px;color:var(--muted)}
+
+/* CARDS */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.grid.four{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{position:relative;background:linear-gradient(150deg,var(--card-hi),var(--card));border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:14px;overflow:hidden;transition:transform .22s,border-color .22s,box-shadow .22s}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(260px 140px at 100% 0%, rgba(224,49,75,.16), transparent 70%);opacity:0;transition:opacity .25s;pointer-events:none}
+.card:hover{transform:translateY(-4px);border-color:var(--line-ruby);box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 0 1px rgba(224,49,75,.12)}
+.card:hover::after{opacity:1}
+.card .ico{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;background:var(--grad);box-shadow:0 8px 20px rgba(224,49,75,.35)}
+.card b{font-family:'Space Grotesk',sans-serif;font-size:19px;color:#fff}
+.card span.d{font-size:14px;line-height:1.65;color:var(--soft)}
+
+/* SANCIONES */
+.cyclebox{padding:26px 28px;display:flex;flex-direction:column;gap:18px}
+.cyclebox h3{font-size:21px}
+.cyclebox .sub{font-size:14px;line-height:1.6;color:var(--soft);max-width:680px;margin-top:6px}
+.cycle{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.cy{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:10px 18px;text-align:center;min-width:84px}
+.cy b{display:block;font-family:'Space Grotesk',sans-serif;font-size:21px;color:var(--pink)}
+.cy small{font-size:11px;color:var(--muted)}
+.cy.hot{background:var(--grad);border-color:transparent;box-shadow:0 8px 22px rgba(224,49,75,.4)}
+.cy.hot b{color:#fff}.cy.hot small{color:#ffe3e8}
+.arrow{width:22px;height:11px}
+.cmd{background:rgba(0,0,0,.4);border:1px solid var(--line);border-left:3px solid var(--ruby);border-radius:12px;padding:14px 18px;display:flex;flex-direction:column;gap:4px}
+.cmd small{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.mono{font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.cmd .mono{font-size:16px;color:var(--pink-soft)}
+.cmd .ex{font-size:12.5px;color:var(--muted)}
+.note{display:flex;gap:12px;align-items:flex-start;background:rgba(224,49,75,.1);border:1px solid rgba(224,49,75,.28);border-radius:12px;padding:13px 16px;font-size:13.5px;line-height:1.6;color:var(--pink-soft)}
+.note svg{flex:none;margin-top:2px}
+label.l{display:block;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;padding-bottom:8px}
+.searchwrap{position:relative}
+.searchwrap svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.search{width:100%;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:14px 18px 14px 46px;font-size:15px;color:var(--text);font-family:inherit;min-height:50px;transition:border-color .2s,box-shadow .2s}
+.search:focus{outline:0;border-color:var(--ruby);box-shadow:0 0 0 4px rgba(224,49,75,.15)}
+.search::placeholder{color:#7d6b70}
+
+.tblwrap{overflow-x:auto;border-radius:20px}
+table{width:100%;min-width:640px;border-collapse:separate;border-spacing:0}
+th{background:rgba(224,49,75,.1);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#ffb3c0;text-align:left;padding:15px 24px;border-bottom:1px solid var(--line-ruby)}
+td{padding:15px 24px;border-top:1px solid var(--line);font-size:15px;vertical-align:middle;transition:background .15s}
+tbody tr:first-child td{border-top:0}
+tbody tr:hover td{background:rgba(224,49,75,.06)}
+td.m{font-weight:500;width:40%}
+td.m small{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:2px}
+.chip{display:inline-block;min-width:58px;text-align:center;font-weight:600;font-size:13.5px;padding:6px 12px;border-radius:99px;font-family:'Space Grotesk',sans-serif;letter-spacing:.02em}
+.c1{background:rgba(255,143,163,.1);color:#ffc2cd;border:1px solid rgba(255,143,163,.2)}
+.c2{background:rgba(255,77,106,.18);color:#ffb0bd;border:1px solid rgba(255,77,106,.35)}
+.c3{background:rgba(224,49,75,.34);color:#fff;border:1px solid rgba(224,49,75,.6)}
+.perma{display:inline-flex;align-items:center;gap:8px;background:var(--grad);color:#fff;font-weight:700;font-size:12.5px;padding:7px 16px;border-radius:99px;letter-spacing:.05em;box-shadow:0 6px 16px rgba(224,49,75,.35)}
+.empty{padding:22px 24px;color:var(--muted)}
+.tbltitle{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.tbltitle .ti{width:40px;height:40px;border-radius:12px;background:var(--grad);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(224,49,75,.35)}
+.tbltitle h3{font-size:26px;line-height:1.1}
+.tbltitle p{font-size:13.5px;color:var(--muted);margin-top:2px}
+
+/* MODS */
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.mod{display:flex;align-items:center;gap:14px;background:linear-gradient(150deg,var(--card-hi),var(--card));border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px;font-weight:500;transition:transform .18s,border-color .18s,background .18s}
+.mod:hover{transform:translateX(4px);border-color:var(--line-ruby);background:linear-gradient(150deg,#251319,var(--card))}
+.mod .x{flex:none;width:34px;height:34px;border-radius:10px;background:rgba(224,49,75,.14);border:1px solid rgba(224,49,75,.3);display:flex;align-items:center;justify-content:center}
+
+/* JERARQUIA */
+.ranks{position:relative;display:flex;flex-direction:column;gap:18px;padding-left:0}
+.rank{position:relative;display:flex;flex-wrap:wrap;gap:18px 26px;padding:28px;background:linear-gradient(150deg,var(--card-hi),var(--card));border:1px solid var(--line);border-radius:22px;transition:border-color .22s,transform .22s;overflow:hidden}
+.rank:hover{border-color:var(--line-ruby);transform:translateY(-3px)}
+.rank::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--grad);opacity:.9}
+.rank .n{width:56px;height:56px;border-radius:16px;background:var(--grad);color:#fff;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:24px;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 10px 24px rgba(224,49,75,.4)}
+.rank .body{flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.rank h3{font-size:25px}
+.rank p{font-size:15px;line-height:1.7;color:var(--soft)}
+.rank ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.rank li{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.55;background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:12px;padding:11px 14px}
+.rank li svg{flex:none;margin-top:3px}
+
+footer{max-width:1000px;border-top:1px solid var(--line);padding-top:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted)}
+footer b{color:var(--pink);font-weight:600}
+
+@media (max-width:860px){
+  .side{flex:1 1 100%;position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:20px 16px;gap:18px}
+  .nav{flex-direction:row;flex-wrap:wrap}
+  .nav button{width:auto;padding:8px 12px 8px 8px;min-height:44px}
+  .nav button[aria-current="page"]::before{display:none}
+  .creator{display:none}
+  .main{padding:32px 16px 48px}
+  .hero{padding:26px}
+  .hero h1{font-size:38px}
+  .sec h2{font-size:32px}
+  .cyclebox{padding:20px}
+}
+@media (prefers-reduced-motion:reduce){.hero .logo img{animation:none}.sec{animation:none}.card,.mod,.rank{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<aside class="side">
+  <div class="brand">
+    <img src="rubymc.png" alt="Logo de RubyMc">
+    <div><b>RubyMc</b><span class="pill">Staff Team</span></div>
+  </div>
+  <div>
+    <div class="navlabel">Secciones</div>
+    <nav class="nav" id="nav" aria-label="Secciones"></nav>
+  </div>
+  <div class="creator"><small>Creado por</small><b>iUnknown</b></div>
+</aside>
+
+<main class="main">
+
+<!-- BIENVENIDA -->
+<section class="sec" id="welcome">
+  <div class="hero surface">
+    <div class="txt">
+      <div class="eyebrow">Bienvenida</div>
+      <h1>Bienvenido al <span>Staff Team</span> de RubyMc</h1>
+      <p>Ahora sos parte del equipo que cuida RubyMc. Acá está todo lo que necesitás para moderar bien: sanciones, normas, mods ilegales y la jerarquía. Leé cada sección con atención y seguí los pasos sin errores para no afectar a los usuarios.</p>
+      <div class="by"><small>Creado por</small><b>iUnknown</b></div>
+    </div>
+    <div class="logo"><img src="rubymc.png" alt="Logo de RubyMc"></div>
+  </div>
+</section>
+
+<!-- SANCIONES -->
+<section class="sec" id="sanciones">
+  <header>
+    <div class="eyebrow">Sanciones</div>
+    <h2>Lista de sanciones</h2>
+  </header>
+
+  <div class="cyclebox surface">
+    <div>
+      <h3>Cómo funciona el ciclo</h3>
+      <p class="sub">Cada falta tiene tres tiempos: <b>#1</b>, <b>#2</b> y <b>#3</b>. Se aplica según cuántas veces reincidió el usuario por ese mismo motivo. Después del #3, el ciclo se reinicia y vuelve al #1.</p>
+    </div>
+    <div class="cycle">
+      <div class="cy"><b>#1</b><small>Primera vez</small></div>
+      <svg class="arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 7h24M18 1l6 6-6 6" stroke="#ff8fa3" stroke-width="2" fill="none"/></svg>
+      <div class="cy"><b>#2</b><small>Reincidencia</small></div>
+      <svg class="arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 7h24M18 1l6 6-6 6" stroke="#ff8fa3" stroke-width="2" fill="none"/></svg>
+      <div class="cy"><b>#3</b><small>Última del ciclo</small></div>
+      <svg class="arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 7h24M18 1l6 6-6 6" stroke="#ff8fa3" stroke-width="2" fill="none"/></svg>
+      <div class="cy hot"><b>#1</b><small>Se reinicia el ciclo</small></div>
+    </div>
+    <div class="cmd">
+      <small>Comando de baneo</small>
+      <div class="mono">/ban (nick) (tiempo) (motivo) (#)</div>
+      <div class="mono ex">Ejemplo: /ban Steve123 10d Hacks admitidos #1</div>
+    </div>
+    <div class="note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff8fa3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5M12 16v.5"/></svg><span><b>Adjuntá la prueba:</b> que el clip sea evidente. En caso de ser muteo, debe ser en pantalla completa, donde se vea el scoreboard y demás.</span></div>
+  </div>
+
+  <div>
+    <label class="l" for="buscar">Buscar sanción</label>
+    <div class="searchwrap">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input class="search" id="buscar" type="search" placeholder="Ej: hacks, flood, spam…" autocomplete="off">
+    </div>
+  </div>
+
+  <div>
+    <div class="tbltitle">
+      <div class="ti"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></div>
+      <div><h3>Baneos</h3><p>Las faltas con BANIP PERMA no tienen ciclo.</p></div>
+    </div>
+    <div class="surface tblwrap"><table>
+      <thead><tr><th>Motivo</th><th>#1</th><th>#2</th><th>#3</th></tr></thead>
+      <tbody id="tbBans"></tbody>
+    </table><div class="empty" id="noBans" hidden>No hay baneos que coincidan con la búsqueda.</div></div>
+  </div>
+
+  <div>
+    <div class="tbltitle">
+      <div class="ti"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/></svg></div>
+      <div><h3>Muteos</h3><p>Mismo ciclo: después del #3 se vuelve a empezar desde el #1.</p></div>
+    </div>
+    <div class="surface tblwrap"><table>
+      <thead><tr><th>Motivo</th><th>#1</th><th>#2</th><th>#3</th></tr></thead>
+      <tbody id="tbMutes"></tbody>
+    </table><div class="empty" id="noMutes" hidden>No hay muteos que coincidan con la búsqueda.</div></div>
+  </div>
+</section>
+
+<!-- NORMAS -->
+<section class="sec" id="normas">
+  <header>
+    <div class="eyebrow">Normas</div>
+    <h2>Normas del staff</h2>
+    <p class="lead">Lo que se espera de cada miembro del Staff Team de RubyMc.</p>
+  </header>
+  <div class="grid">
+    <div class="card"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-4A3.5 3.5 0 0 0 4 18.5V20M9.5 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M16 11l2 2 4-4"/></svg></div><b>Imagen limpia</b><span class="d">Mostrar una imagen limpia y evitar la inmadurez: nada de caritas como xd, :v, uwu o cosas así.</span></div>
+    <div class="card"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v5c0 4.6 3.2 8.4 8 10 4.8-1.6 8-5.4 8-10V6l-8-3Z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><b>Sin hacks ni mods ilegales</b><span class="d">No usar hacks ni mods ilegales, ni dentro ni fuera del servidor.</span></div>
+    <div class="card"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg></div><b>Página privada</b><span class="d">No compartir la página del Staff Team. De hacerlo, serán blacklisteados del Staff Team.</span></div>
+    <div class="card"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><b>Compromiso</b><span class="d">Comprometerse a seguir todas las normas.</span></div>
+    <div class="card"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 5.2a3.5 3.5 0 0 1 0 6.6"/></svg></div><b>Trabajo en equipo</b><span class="d">Poder trabajar en equipo y no pelear con los demás staffs.</span></div>
+    <div class="card"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7h14M5 7l-2.5 7a3 3 0 0 0 5 0L5 7ZM19 7l-2.5 7a3 3 0 0 0 5 0L19 7Z"/></svg></div><b>Sancionar con criterio</b><span class="d">Sancionar solo con pruebas y según la lista, sin abusar de tus permisos (Staff Abuse).</span></div>
+  </div>
+</section>
+
+<!-- MODS -->
+<section class="sec" id="mods">
+  <header>
+    <div class="eyebrow">Mods ilegales</div>
+    <h2>Mods ilegales</h2>
+    <p class="lead">Ningún jugador puede usar estos mods en RubyMc. Si aparecen en una SS, se sanciona según la tabla de baneos.</p>
+  </header>
+  <div class="mods" id="modList"></div>
+  <div class="note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff8fa3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5M12 16v.5"/></svg><span>Ante la duda con un mod, no sanciones: consultá a un rango superior antes.</span></div>
+</section>
+
+<!-- JERARQUIA -->
+<section class="sec" id="jerarquia">
+  <header>
+    <div class="eyebrow">Jerarquía</div>
+    <h2>Jerarquía del staff</h2>
+    <p class="lead">Cada rango tiene cierta responsabilidad y compromiso dentro del Staff Team. Esta guía nos sirve para saber qué es cada rol y qué funciones cumple.</p>
+  </header>
+  <div class="ranks" id="ranks"></div>
+</section>
+
+<footer>
+  <div>© RubyMc · Staff Team</div>
+  <div>Creado por <b>iUnknown</b></div>
+</footer>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var IC={
+    welcome:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+    sanciones:'<path d="M12 3 4 6v5c0 4.6 3.2 8.4 8 10 4.8-1.6 8-5.4 8-10V6l-8-3Z"/><path d="M12 8v5M12 16.5v.5"/>',
+    normas:'<path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/>',
+    mods:'<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',
+    jerarquia:'<path d="M4 20v-5h5v5M9.5 20v-9h5v9M15 20V6h5v14"/>'
+  };
+  var SECTIONS=[
+    {id:'welcome',label:'Bienvenida'},
+    {id:'sanciones',label:'Sanciones'},
+    {id:'normas',label:'Normas'},
+    {id:'mods',label:'Mods ilegales'},
+    {id:'jerarquia',label:'Jerarquía'}
+  ];
+  var P='BANIP PERMA';
+  function B(m,a,b,c,n){return {m:m,t:[a,b,c],n:n||''};}
+  function X(m,txt,n){return {m:m,perma:txt,n:n||''};}
+  var BANS=[
+    B('Uso de Hacks','30d','60d','120d'),
+    B('Hacks encontrados en SS','30d','60d','PERMA'),
+    B('Hacks admitidos','10d','15d','20d'),
+    X('Amenaza de Raid',P),
+    B('Archivos modificados en SS','25d','30d','40d'),
+    B('Macros en SS','10d','20d','30d'),
+    B('Betray','3d','5d','10d','Invitar al clan, sacarlo y matarlo'),
+    B('Bug Abuse','1d','3d','5d'),
+    B('Impossibility to SS','3d','3d','3d','Siempre 3d'),
+    X('Staff Abuse',P+' + BLACKLIST DEL STAFF'),
+    B('Cómplice de hacker','3d','7d','10d'),
+    B('Evadir sanción','15d','20d','30d'),
+    B('KillAbuse','3d','10d','15d','Boost kills'),
+    X('Robo de cuentas',P),
+    B('Estafa','20d','40d','60d','Dinero real'),
+    X('DDoS / Doxing / Filtrar información',P+' + BLACKLIST DEL STAFF','De usuarios o del staff team de RubyMc')
+  ];
+  var MUTES=[
+    B('Toxicidad','15m','30m','1h'),
+    B('Flood','15m','30m','1h'),
+    B('Spam','15m','30m','1h'),
+    B('Enviar links o mencionar páginas obscenas','1h','1d','3d'),
+    B('Lenguaje inapropiado','30m','40m','1h'),
+    B('Insultos al staff','1h','5h','12h'),
+    B('Publicitar otro servidor externo a RubyMc','30m','1h','3h')
+  ];
+  var MODS=['Accurate Block Placement','Attack Through Grass','Autoclick','AutoTotem','Totem Helper','AntiGhost','NojumpDelay','FastTotem','FreeCam','No input Lag / Tick Rate','No Mining Cooldown','ElyBugFix','Periodic Attack','HitDelayFix'];
+  var RANKS=[
+    {n:'1',name:'Helper',intro:'El rango helper es el primero de todos y a la vez, uno de los más fáciles dentro del Staff Team. Sus tareas son las siguientes:',t:[
+      'Moderar el servidor muteando y warneando a los usuarios.',
+      'Atender correctamente la mayor cantidad de tickets posibles.',
+      'Poner en mesa el mayor rendimiento posible.']},
+    {n:'2',name:'T-Mod',intro:'El rango T-Mod es un poco más serio que el anterior, es una pequeña "preparación" al rango mod. Las tareas de este rango son las siguientes:',t:[
+      'Sancionar con muteos, warns y baneos a los usuarios correspondientes.',
+      'Ayudar con respeto a rangos menores y a usuarios de igual forma.',
+      'Atender tickets con mayores conflictos que un simple reporte.']},
+    {n:'3',name:'Mod',intro:'Este rango ya es mucho más complejo, requiere del doble de dedicación y esfuerzo para poder mantenerte aquí o subir. Las tareas son las siguientes:',t:[
+      'Estar el doble de tiempo en las modalidades para estar al tanto de todos los usuarios.',
+      'Responder reportes de parte de helpers o de otros rangos.',
+      'Adaptarse al equipo del Medium Staff y a las SS (Screen Share).']},
+    {n:'4',name:'SrMod',intro:'Un rango sumamente difícil y que requiere de mucha, muchísima responsabilidad al momento de asumirlo. Las tareas son las siguientes:',t:[
+      'Ayudar en las entrevistas de las postulaciones.',
+      'Encargarse de hacer rollbacks.',
+      'Liderazgo, respeto y confianza hacia los demás rangos.']},
+    {n:'5',name:'T-Admin, Admin y SrAdmin',intro:'Para este rango, las cosas se tornan más complicadas, ya que tienes que encargarte de todo lo que hacen los otros rangos y muchas cosas más complicadas que requieren tiempo. Precisamente las siguientes tareas o responsabilidades:',t:[
+      'Tener un conocimiento sumamente avanzado de las SS (Screen Share).',
+      'Estar presente en las situaciones críticas del servidor.',
+      'Observar el rendimiento de los staffs constantemente y corregir o ayudar.',
+      'Realizar baneos permanentes dependiendo la situación y si la administración lo permite.',
+      'Mucha actividad, compromiso y responsabilidad portando este rango.']}
+  ];
+
+  function $(id){return document.getElementById(id);}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+  $('modList').innerHTML=MODS.map(function(m){
+    return '<div class="mod"><span class="x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff4d6a" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></span><span>'+esc(m)+'</span></div>';
+  }).join('');
+
+  $('ranks').innerHTML=RANKS.map(function(r){
+    return '<article class="rank"><div class="n">'+r.n+'</div><div class="body"><h3>'+esc(r.name)+'</h3><p>'+esc(r.intro)+'</p><ul>'+
+      r.t.map(function(t){return '<li><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M0 7h14M9 1l6 6-6 6" stroke="#ff4d6a" stroke-width="2" fill="none"/></svg><span>'+esc(t)+'</span></li>';}).join('')+
+      '</ul></div></article>';
+  }).join('');
+
+  function chip(t,i){
+    if(t==='PERMA') return '<span class="chip c3">PERMA</span>';
+    return '<span class="chip c'+(i+1)+'">'+esc(t)+'</span>';
+  }
+  function rows(list,q){
+    var out=list.filter(function(x){return !q||(x.m+' '+x.n).toLowerCase().indexOf(q)>-1;});
+    return {html:out.map(function(x){
+      var m='<td class="m">'+esc(x.m)+(x.n?'<small>'+esc(x.n)+'</small>':'')+'</td>';
+      if(x.perma) return '<tr>'+m+'<td colspan="3"><span class="perma"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>'+esc(x.perma)+'</span></td></tr>';
+      return '<tr>'+m+x.t.map(function(t,i){return '<td>'+chip(t,i)+'</td>';}).join('')+'</tr>';
+    }).join(''),empty:out.length===0};
+  }
+  function renderTables(){
+    var q=$('buscar').value.trim().toLowerCase();
+    var b=rows(BANS,q),m=rows(MUTES,q);
+    $('tbBans').innerHTML=b.html;$('noBans').hidden=!b.empty;
+    $('tbMutes').innerHTML=m.html;$('noMutes').hidden=!m.empty;
+  }
+  $('buscar').addEventListener('input',renderTables);
+  renderTables();
+
+  function show(id,push){
+    if(!document.getElementById(id)) id='welcome';
+    SECTIONS.forEach(function(s){ $(s.id).classList.toggle('on',s.id===id); });
+    Array.prototype.forEach.call($('nav').children,function(b){
+      if(b.dataset.id===id) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
+    });
+    if(push!==false){ try{history.replaceState(null,'','#'+id);}catch(e){} }
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  $('nav').innerHTML=SECTIONS.map(function(s){
+    return '<button type="button" data-id="'+s.id+'"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[s.id]+'</svg></span>'+esc(s.label)+'</button>';
+  }).join('');
+  $('nav').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(b)show(b.dataset.id);
+  });
+  show((location.hash||'').slice(1)||'welcome',false);
+  window.scrollTo(0,0);
+})();
+</script>
+</body>
+</html>
