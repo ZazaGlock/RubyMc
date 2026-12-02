@@ -116,13 +116,6 @@ a{color:var(--pink);text-decoration:none}
 .cmd .ex{font-size:12.5px;color:var(--muted)}
 .note{display:flex;gap:12px;align-items:flex-start;background:rgba(224,49,75,.1);border:1px solid rgba(224,49,75,.28);border-radius:12px;padding:13px 16px;font-size:13.5px;line-height:1.6;color:var(--pink-soft)}
 .note svg{flex:none;margin-top:2px}
-label.l{display:block;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;padding-bottom:8px}
-.searchwrap{position:relative}
-.searchwrap svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
-.search{width:100%;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:14px 18px 14px 46px;font-size:15px;color:var(--text);font-family:inherit;min-height:50px;transition:border-color .2s,box-shadow .2s}
-.search:focus{outline:0;border-color:var(--ruby);box-shadow:0 0 0 4px rgba(224,49,75,.15)}
-.search::placeholder{color:#7d6b70}
-
 .tblwrap{overflow-x:auto;border-radius:20px}
 table{width:100%;min-width:640px;border-collapse:separate;border-spacing:0}
 th{background:rgba(224,49,75,.1);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#ffb3c0;text-align:left;padding:15px 24px;border-bottom:1px solid var(--line-ruby)}
@@ -160,6 +153,29 @@ td.m small{display:block;font-size:12px;color:var(--muted);font-weight:400;margi
 .rank ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
 .rank li{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.55;background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:12px;padding:11px 14px}
 .rank li svg{flex:none;margin-top:3px}
+
+
+/* DERIVACIONES */
+.deriv{display:flex;flex-direction:column;gap:16px}
+.dcard{position:relative;display:flex;flex-wrap:wrap;gap:18px 24px;padding:26px;background:linear-gradient(150deg,var(--card-hi),var(--card));border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:border-color .22s,transform .22s}
+.dcard:hover{border-color:var(--line-ruby);transform:translateY(-3px)}
+.dcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--grad)}
+.dcard.sub{margin-left:40px;padding:22px 24px}
+.dn{width:52px;height:52px;border-radius:15px;background:var(--grad);color:#fff;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 10px 22px rgba(224,49,75,.38)}
+.dcard.sub .dn{width:46px;height:46px;font-size:16px;border-radius:13px}
+.dbody{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.dbody h3{font-size:22px}
+.dbody p{font-size:15px;line-height:1.75;color:var(--soft)}
+.tag{display:inline-block;background:rgba(224,49,75,.16);border:1px solid rgba(224,49,75,.35);color:#ffc2cd;font-weight:600;font-size:13.5px;padding:1px 9px;border-radius:7px;white-space:nowrap}
+.rn{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.rn small{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.ren{display:inline-flex;align-items:center;gap:8px;cursor:pointer;background:rgba(0,0,0,.4);border:1px solid var(--line);border-left:3px solid var(--ruby);border-radius:10px;padding:8px 12px;font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:13.5px;color:var(--pink-soft);transition:background .15s,border-color .15s}
+.ren:hover{background:rgba(224,49,75,.12);border-color:var(--line-ruby)}
+.ren svg{opacity:.7}
+.ren.ok{color:#9fe8bd;border-left-color:#4fbf84}
+.ex{font-size:13px;color:var(--muted)}
+.ex b{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:500;color:var(--soft)}
+@media (max-width:860px){.dcard.sub{margin-left:0}}
 
 footer{max-width:1000px;border-top:1px solid var(--line);padding-top:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted)}
 footer b{color:var(--pink);font-weight:600}
@@ -202,7 +218,7 @@ footer b{color:var(--pink);font-weight:600}
     <div class="txt">
       <div class="eyebrow">Bienvenida</div>
       <h1>Bienvenido al <span>Staff Team</span> de RubyMc</h1>
-      <p>Ahora sos parte del equipo que cuida RubyMc. Acá está todo lo que necesitás para moderar bien: sanciones, normas, mods ilegales y la jerarquía. Leé cada sección con atención y seguí los pasos sin errores para no afectar a los usuarios.</p>
+      <p>Ahora sos parte del equipo que cuida RubyMc. Acá está todo lo que necesitás para moderar bien: sanciones, normas, mods ilegales, la jerarquía y las derivaciones. Leé cada sección con atención y seguí los pasos sin errores para no afectar a los usuarios.</p>
       <div class="by"><small>Creado por</small><b>iUnknown</b></div>
     </div>
     <div class="logo"><img src="rubymc.png" alt="Logo de RubyMc"></div>
@@ -239,14 +255,6 @@ footer b{color:var(--pink);font-weight:600}
   </div>
 
   <div>
-    <label class="l" for="buscar">Buscar sanción</label>
-    <div class="searchwrap">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      <input class="search" id="buscar" type="search" placeholder="Ej: hacks, flood, spam…" autocomplete="off">
-    </div>
-  </div>
-
-  <div>
     <div class="tbltitle">
       <div class="ti"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></div>
       <div><h3>Baneos</h3><p>Las faltas con BANIP PERMA no tienen ciclo.</p></div>
@@ -254,7 +262,7 @@ footer b{color:var(--pink);font-weight:600}
     <div class="surface tblwrap"><table>
       <thead><tr><th>Motivo</th><th>#1</th><th>#2</th><th>#3</th></tr></thead>
       <tbody id="tbBans"></tbody>
-    </table><div class="empty" id="noBans" hidden>No hay baneos que coincidan con la búsqueda.</div></div>
+    </table></div>
   </div>
 
   <div>
@@ -265,7 +273,7 @@ footer b{color:var(--pink);font-weight:600}
     <div class="surface tblwrap"><table>
       <thead><tr><th>Motivo</th><th>#1</th><th>#2</th><th>#3</th></tr></thead>
       <tbody id="tbMutes"></tbody>
-    </table><div class="empty" id="noMutes" hidden>No hay muteos que coincidan con la búsqueda.</div></div>
+    </table></div>
   </div>
 </section>
 
@@ -307,6 +315,16 @@ footer b{color:var(--pink);font-weight:600}
   <div class="ranks" id="ranks"></div>
 </section>
 
+<!-- DERIVACIONES -->
+<section class="sec" id="derivaciones">
+  <header>
+    <div class="eyebrow">Derivaciones</div>
+    <h2>Derivaciones</h2>
+    <p class="lead">Acá vas a saber qué situaciones se derivan y a quién tagear en cada una. Hacé clic en el nombre del ticket para copiarlo.</p>
+  </header>
+  <div class="deriv" id="derivList"></div>
+</section>
+
 <footer>
   <div>© RubyMc · Staff Team</div>
   <div>Creado por <b>iUnknown</b></div>
@@ -322,14 +340,16 @@ footer b{color:var(--pink);font-weight:600}
     sanciones:'<path d="M12 3 4 6v5c0 4.6 3.2 8.4 8 10 4.8-1.6 8-5.4 8-10V6l-8-3Z"/><path d="M12 8v5M12 16.5v.5"/>',
     normas:'<path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/>',
     mods:'<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',
-    jerarquia:'<path d="M4 20v-5h5v5M9.5 20v-9h5v9M15 20V6h5v14"/>'
+    jerarquia:'<path d="M4 20v-5h5v5M9.5 20v-9h5v9M15 20V6h5v14"/>',
+    derivaciones:'<path d="M4 12h6M10 12l6-6h4M10 12l6 6h4M18 4l2 2-2 2M18 16l2 2-2 2"/>'
   };
   var SECTIONS=[
     {id:'welcome',label:'Bienvenida'},
     {id:'sanciones',label:'Sanciones'},
     {id:'normas',label:'Normas'},
     {id:'mods',label:'Mods ilegales'},
-    {id:'jerarquia',label:'Jerarquía'}
+    {id:'jerarquia',label:'Jerarquía'},
+    {id:'derivaciones',label:'Derivaciones'}
   ];
   var P='BANIP PERMA';
   function B(m,a,b,c,n){return {m:m,t:[a,b,c],n:n||''};}
@@ -413,12 +433,11 @@ footer b{color:var(--pink);font-weight:600}
     }).join(''),empty:out.length===0};
   }
   function renderTables(){
-    var q=$('buscar').value.trim().toLowerCase();
+    var q='';
     var b=rows(BANS,q),m=rows(MUTES,q);
-    $('tbBans').innerHTML=b.html;$('noBans').hidden=!b.empty;
-    $('tbMutes').innerHTML=m.html;$('noMutes').hidden=!m.empty;
+    $('tbBans').innerHTML=b.html;
+    $('tbMutes').innerHTML=m.html;
   }
-  $('buscar').addEventListener('input',renderTables);
   renderTables();
 
   function show(id,push){
@@ -436,6 +455,36 @@ footer b{color:var(--pink);font-weight:600}
   $('nav').addEventListener('click',function(e){
     var b=e.target.closest('button');if(b)show(b.dataset.id);
   });
+
+  var DERIV=[
+    {n:'1',title:'Derivación de Rollback (rb)',body:'Para rollback tendremos que tagear a @[High Staff]. Ellos se encargarán de los rollbacks. Para saber qué tickets son de rollback, tendrán que renombrar el ticket a:',ren:['RB pendiente']},
+    {n:'2',title:'Derivación de apelación',body:'Para las apelaciones de baneos tendrán que pedir las pruebas del baneo (la captura de quien lo sancionó), luego derivar el ticket al staff correspondiente que lo sancionó y, por último, renombrar el ticket de la siguiente manera:',ren:['Apelacion (staff)'],ex:'apelacion iUnknown'},
+    {n:'3',title:'Derivación de postulación',body:'Estos tickets solamente confirmarán que el usuario que abrió el ticket sea el que se menciona en los anuncios de postulaciones. Luego de confirmarlo, podrán derivarlo a los encargados del staff (en este caso a @[iUnknown]), renombrando el ticket a:',ren:['Postulacion','Postulacion aceptada'],more:'o similares'},
+    {n:'3.1',sub:true,title:'Derivación de portafolio de staff',body:'Acá derivarán el ticket a los managers actuales, renombrando el ticket a:',ren:['Postulacion Staff']},
+    {n:'4',title:'Derivación a Media applys',body:'Estos tickets tendrán que pedir las redes del usuario y confirmar que cumple con los requisitos. Luego de confirmarlo, tendrán que tagear a @[Media-Manager] y renombrar el ticket a:',ren:['Media apply']},
+    {n:'5',title:'Derivación por bugs',body:'Acá solamente podrán derivar el ticket a @[Operador] y @[Administración]. Solamente ustedes tienen que pedir las pruebas del bug y derivar el ticket, renombrándolo a:',ren:['Administracion Bug']},
+    {n:'6',title:'Derivación por asuntos muy importantes',body:'Acá solamente podrán derivarlos a @[Administración]. Ellos se encargarán del ticket, renombrándolo a:',ren:['Administracion','Ver administracion'],more:'o similar'},
+    {n:'7',title:'Derivación por superior',body:'Aplica solamente tageando en el ticket o en el staffchat, aunque pueden ponerlo en derivaciones. Este caso se usa cuando un usuario quiere a un superior por temas como baneos o dudas un poco más avanzadas.',ren:[]},
+    {n:'8',title:'Derivación por compras',body:'Se deberá derivar todo ticket relacionado a compras a @[Administración]. Esto incluye compras dentro del servidor o errores de compra.',ren:[]}
+  ];
+  var COPY='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
+  function renderDeriv(){
+    var list=DERIV;
+    $('derivList').innerHTML=list.map(function(d){
+      var body=esc(d.body).replace(/@\[([^\]]+)\]/g,'<span class="tag">@$1</span>');
+      var ren=d.ren.length?'<div class="rn"><small>Renombrar a</small>'+d.ren.map(function(r){return '<button type="button" class="ren" data-copy="'+esc(r)+'" title="Copiar">'+esc(r)+COPY+'</button>';}).join('')+(d.more?'<span class="ex">'+esc(d.more)+'</span>':'')+'</div>':'';
+      var ex=d.ex?'<div class="ex">Ejemplo: <b>'+esc(d.ex)+'</b></div>':'';
+      return '<article class="dcard'+(d.sub?' sub':'')+'"><div class="dn">'+esc(d.n)+'</div><div class="dbody"><h3>'+esc(d.title)+'</h3><p>'+body+'</p>'+ren+ex+'</div></article>';
+    }).join('');
+  }
+  $('derivList').addEventListener('click',function(e){
+    var b=e.target.closest('.ren');if(!b)return;
+    var txt=b.getAttribute('data-copy');
+    function ok(){b.classList.add('ok');var old=b.innerHTML;b.innerHTML='Copiado';setTimeout(function(){b.classList.remove('ok');b.innerHTML=old;},1100);}
+    try{navigator.clipboard.writeText(txt).then(ok).catch(function(){});}catch(err){}
+  });
+  renderDeriv();
+
   show((location.hash||'').slice(1)||'welcome',false);
   window.scrollTo(0,0);
 })();
